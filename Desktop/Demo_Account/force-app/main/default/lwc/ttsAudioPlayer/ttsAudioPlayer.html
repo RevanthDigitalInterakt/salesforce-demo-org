@@ -1,0 +1,121 @@
+<template>
+    <!-- Audio Player Card that appears in chat -->
+    <div class="audio-player-container">
+        
+        <!-- Show audio player when audio is available -->
+        <template if:true={hasAudio}>
+            <div class="slds-card slds-m-top_small">
+                <div class="slds-card__body slds-card__body_inner">
+                    
+                    <!-- Audio Player Controls -->
+                    <div class="slds-media slds-media_center">
+                        
+                        <!-- Play/Pause Button -->
+                        <div class="slds-media__figure">
+                            <template if:false={isPlaying}>
+                                <lightning-button-icon 
+                                    icon-name="utility:play" 
+                                    alternative-text="Play Audio"
+                                    variant="brand"
+                                    size="large"
+                                    onclick={handlePlay}
+                                    class="play-button">
+                                </lightning-button-icon>
+                            </template>
+                            
+                            <template if:true={isPlaying}>
+                                <lightning-button-icon 
+                                    icon-name="utility:pause" 
+                                    alternative-text="Pause Audio"
+                                    variant="brand"
+                                    size="large"
+                                    onclick={handlePause}
+                                    class="pause-button">
+                                </lightning-button-icon>
+                            </template>
+                        </div>
+                        
+                        <!-- Audio Info and Progress -->
+                        <div class="slds-media__body">
+                            <div class="slds-grid slds-grid_vertical-align-center">
+                                
+                                <!-- Audio Title/Status -->
+                                <div class="slds-col slds-size_1-of-1">
+                                    <div class="slds-text-body_small slds-text-color_weak">
+                                        <lightning-icon icon-name="utility:volume_high" 
+                                                        size="x-small"
+                                                        class="slds-m-right_x-small">
+                                        </lightning-icon>
+                                        <template if:false={isPlaying}>
+                                            Click to listen • {languageLabel}
+                                        </template>
+                                        <template if:true={isPlaying}>
+                                            Now playing... • {languageLabel}
+                                        </template>
+                                    </div>
+                                </div>
+                                
+                                <!-- Progress Bar -->
+                                <div class="slds-col slds-size_1-of-1 slds-m-top_x-small">
+                                    <lightning-progress-bar 
+                                        value={progress}
+                                        size="small"
+                                        variant={progressVariant}>
+                                    </lightning-progress-bar>
+                                </div>
+                                
+                                <!-- Time Display -->
+                                <div class="slds-col slds-size_1-of-1 slds-m-top_xx-small">
+                                    <div class="slds-text-body_small slds-text-color_weak">
+                                        {currentTimeDisplay} / {durationDisplay}
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <!-- Volume/More Controls -->
+                        <div class="slds-media__figure slds-m-left_small">
+                            <lightning-button-icon 
+                                icon-name="utility:volume_high" 
+                                alternative-text="Volume"
+                                onclick={handleVolumeToggle}
+                                title="Volume">
+                            </lightning-button-icon>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </template>
+        
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="slds-card slds-m-top_small">
+                <div class="slds-card__body slds-card__body_inner slds-text-align_center">
+                    <lightning-spinner alternative-text="Generating audio..." 
+                                      size="small">
+                    </lightning-spinner>
+                    <div class="slds-m-top_small slds-text-body_small">
+                        Generating audio...
+                    </div>
+                </div>
+            </div>
+        </template>
+        
+        <!-- Error State -->
+        <template if:true={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-theme_error slds-m-top_small">
+                <span class="slds-assistive-text">error</span>
+                <lightning-icon icon-name="utility:error" 
+                                size="small" 
+                                variant="inverse"
+                                class="slds-m-right_small">
+                </lightning-icon>
+                <h2>{errorMessage}</h2>
+            </div>
+        </template>
+        
+    </div>
+</template>

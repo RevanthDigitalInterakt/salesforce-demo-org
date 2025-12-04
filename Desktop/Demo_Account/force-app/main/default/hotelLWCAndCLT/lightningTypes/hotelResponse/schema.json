@@ -1,0 +1,6 @@
+{
+  "title": "Hotel Reservation",
+  "description": "Hotel Reservation",
+  "lightning:type": "@apexClassType/c__HotelReservation$Hotel"
+}
+  

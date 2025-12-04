@@ -1,0 +1,51 @@
+.audio-player-container {
+    width: 100%;
+}
+
+/* Play button styling */
+.play-button,
+.pause-button {
+    transition: transform 0.2s ease;
+}
+
+.play-button:hover,
+.pause-button:hover {
+    transform: scale(1.1);
+}
+
+/* Card styling */
+.slds-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.slds-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Progress bar customization */
+.slds-progress-bar {
+    height: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .slds-media__body {
+        margin-left: 0.5rem;
+    }
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}

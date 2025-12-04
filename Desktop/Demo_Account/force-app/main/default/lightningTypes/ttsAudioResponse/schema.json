@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "TTS Audio Response",
+  "description": "Audio response from Text-to-Speech service",
+  "lightning:type": "@apexClassType/c__BhashiniTTSService$AudioData",
+  "type": "object",
+  "properties": {
+    "audioBase64": {
+      "type": "string",
+      "description": "Base64 encoded WAV audio"
+    },
+    "language": {
+      "type": "string",
+      "description": "Language code (en, hi, te, etc.)"
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Audio duration in seconds"
+    },
+    "text": {
+      "type": "string",
+      "description": "Original text that was converted"
+    }
+  },
+  "required": ["audioBase64", "language"]
+}
